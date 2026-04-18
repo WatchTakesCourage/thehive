@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vlog — Watch Takes Courage</title>
+  <meta name="description" content="Watch Takes Courage video updates — courtroom observations, advocacy stories, and community voices from Georgia." />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .vlog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+    .vlog-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .vlog-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .vlog-embed {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      background: #000;
+      flex-shrink: 0;
+    }
+    .vlog-embed iframe,
+    .vlog-embed .tiktok-wrap,
+    .vlog-embed .tweet-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .vlog-embed .tiktok-wrap,
+    .vlog-embed .tweet-wrap {
+      overflow-y: auto;
+      background: var(--white);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: .5rem;
+    }
+    .vlog-body {
+      padding: 1.25rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .vlog-platform {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: .2rem .6rem;
+      border-radius: 20px;
+    }
+    .platform-youtube  { background:#ff0000;color:#fff; }
+    .platform-facebook { background:#1877f2;color:#fff; }
+    .platform-tiktok   { background:#010101;color:#fff; }
+    .platform-twitter  { background:#000;color:#fff; }
+    .vlog-title { font-weight: 700; color: var(--navy); font-size: 1rem; margin: 0; }
+    .vlog-desc  { font-size: .87rem; color: var(--gray-dark); flex: 1; }
+    .vlog-meta  { font-size: .78rem; color: var(--gray); margin-top: auto; }
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:2000; align-items:center; justify-content:center; padding:1rem; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:var(--white); border-radius:12px; padding:2.5rem; max-width:560px; width:100%; max-height:90vh; overflow-y:auto; position:relative; box-shadow:var(--shadow-lg); }
+    .modal-close { position:absolute; top:1rem; right:1.25rem; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--gray); }
+    .modal-close:hover { color:var(--navy); }
+    .platform-btns { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+    .platform-btn { padding:.45rem 1rem; border-radius:20px; border:2px solid transparent; font-size:.82rem; font-weight:700; cursor:pointer; transition:var(--transition); opacity:.5; }
+    .platform-btn.active { opacity:1; }
+    .platform-btn.yt  { background:#ff0000;color:#fff;border-color:#ff0000; }
+    .platform-btn.fb  { background:#1877f2;color:#fff;border-color:#1877f2; }
+    .platform-btn.tt  { background:#010101;color:#fff;border-color:#010101; }
+    .platform-btn.tw  { background:#000;color:#fff;border-color:#000; }
+    #addVideoBtn { display:none; }
+  </style>
+</head>
+<body>
+
+<script src="js/auth.js"></script>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo.png" alt="Watch Takes Courage" class="navbar-logo-img" />
+    <div class="navbar-title">Watch Takes Courage<span>Court Watch &amp; Advocacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="vlog.html" class="active">Vlog</a></li>
+    <li><a href="volunteers.html">Volunteer</a></li>
+    <li><a href="about.html">About</a></li>
+    <li id="navAuthItem"><a href="login.html" class="nav-cta">Enter The Hive</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-header">
+  <h1>📹 Vlog</h1>
+  <p>Video updates, courtroom observations, and community voices from Watch Takes Courage.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <select id="platformFilter" class="form-control" style="max-width:180px;">
+          <option value="">All Platforms</option>
+          <option value="youtube">YouTube</option>
+          <option value="facebook">Facebook</option>
+          <option value="tiktok">TikTok</option>
+          <option value="twitter">X / Twitter</option>
+        </select>
+        <select id="sortFilter" class="form-control" style="max-width:160px;">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+      <button id="addVideoBtn" class="btn btn-primary" onclick="openModal()">+ Add Video</button>
+    </div>
+
+    <div class="vlog-grid" id="vlogGrid">
+      <div id="vlogEmpty" style="grid-column:1/-1;text-align:center;padding:4rem 2rem;color:var(--gray);">
+        <p style="font-size:2.5rem;">📹</p>
+        <p style="margin-top:.75rem;font-size:1.05rem;">No videos posted yet.</p>
+        <p style="font-size:.9rem;margin-top:.4rem;">Check back soon for updates from Watch Takes Courage.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADD VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 style="color:var(--navy);margin-bottom:.35rem;">Add a Video</h2>
+    <p style="font-size:.9rem;color:var(--gray);margin-bottom:1.5rem;">Paste a link from YouTube, Facebook, TikTok, or X/Twitter.</p>
+
+    <div id="modalAlert"></div>
+
+    <div class="platform-btns">
+      <button class="platform-btn yt active" onclick="setPlatform('youtube',this)">▶ YouTube</button>
+      <button class="platform-btn fb" onclick="setPlatform('facebook',this)">f Facebook</button>
+      <button class="platform-btn tt" onclick="setPlatform('tiktok',this)">♪ TikTok</button>
+      <button class="platform-btn tw" onclick="setPlatform('twitter',this)">𝕏 Twitter</button>
+    </div>
+
+    <form id="videoForm" novalidate>
+      <div class="form-group">
+        <label>Video URL <span class="required">*</span></label>
+        <input type="url" class="form-control" id="vUrl" placeholder="https://www.youtube.com/watch?v=…" required />
+        <div id="urlHint" style="font-size:.78rem;color:var(--gray);margin-top:.35rem;"></div>
+      </div>
+      <div class="form-group">
+        <label>Title <span class="required">*</span></label>
+        <input type="text" class="form-control" id="vTitle" placeholder="Video title" maxlength="120" required />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" id="vDesc" rows="3" placeholder="Brief description…" maxlength="400"></textarea>
+      </div>
+      <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:.5rem;">
+        <button type="button" class="btn btn-outline" style="color:var(--gray);border-color:var(--gray-light);" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Video</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2024 Watch Takes Courage, Inc. · 501(c)(3) Nonprofit</span>
+      <span><a href="index.html" style="color:var(--gold);">← Back to Home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Show Add Video button for logged-in members
+  if (Auth.isLoggedIn()) {
+    document.getElementById('addVideoBtn').style.display = '';
+  }
+
+  let selectedPlatform = 'youtube';
+
+  const urlHints = {
+    youtube:  'e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ  or  https://youtu.be/dQw4w9WgXcQ',
+    facebook: 'e.g. https://www.facebook.com/watch?v=123456789',
+    tiktok:   'e.g. https://www.tiktok.com/@username/video/1234567890',
+    twitter:  'e.g. https://twitter.com/user/status/1234567890  or  https://x.com/user/status/…'
+  };
+
+  function setPlatform(p, btn) {
+    selectedPlatform = p;
+    document.querySelectorAll('.platform-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('vUrl').placeholder = urlHints[p];
+    document.getElementById('urlHint').textContent = '';
+  }
+
+  function openModal()  { document.getElementById('videoModal').classList.add('open'); }
+  function closeModal() { document.getElementById('videoModal').classList.remove('open'); }
+  document.getElementById('videoModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  // ── URL → embed conversion ──────────────────────────────────────────────────
+  function parseVideoUrl(platform, url) {
+    url = url.trim();
+    try {
+      switch (platform) {
+        case 'youtube': {
+          // youtu.be/ID  or  youtube.com/watch?v=ID  or  youtube.com/shorts/ID
+          let id = null;
+          const short = url.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+          const long  = url.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+          const short2= url.match(/\/shorts\/([A-Za-z0-9_-]{11})/);
+          if (short)  id = short[1];
+          else if (long)   id = long[1];
+          else if (short2) id = short2[1];
+          if (!id) return null;
+          return { embedUrl: `https://www.youtube.com/embed/${id}?rel=0`, type: 'iframe' };
+        }
+        case 'facebook': {
+          const encoded = encodeURIComponent(url);
+          return {
+            embedUrl: `https://www.facebook.com/plugins/video.php?href=${encoded}&show_text=0&width=560&autoplay=false`,
+            type: 'iframe'
+          };
+        }
+        case 'tiktok': {
+          const m = url.match(/\/video\/(\d+)/);
+          if (!m) return null;
+          return { embedUrl: `https://www.tiktok.com/embed/v2/${m[1]}`, type: 'iframe' };
+        }
+        case 'twitter': {
+          // Store the tweet URL; render via Twitter widget
+          const m = url.match(/status\/(\d+)/);
+          if (!m) return null;
+          return { embedUrl: url, tweetId: m[1], type: 'tweet' };
+        }
+        default: return null;
+      }
+    } catch { return null; }
+  }
+
+  document.getElementById('videoForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const url   = document.getElementById('vUrl').value.trim();
+    const title = document.getElementById('vTitle').value.trim();
+    const desc  = document.getElementById('vDesc').value.trim();
+
+    if (!url || !title) {
+      showAlert(document.getElementById('modalAlert'), 'warning', 'Please provide a URL and title.');
+      return;
+    }
+
+    const parsed = parseVideoUrl(selectedPlatform, url);
+    if (!parsed) {
+      showAlert(document.getElementById('modalAlert'), 'warning', `Could not parse that ${selectedPlatform} URL. Check the format and try again.`);
+      document.getElementById('urlHint').textContent = urlHints[selectedPlatform];
+      return;
+    }
+
+    const session = Auth.session();
+    DB.add('vlog', {
+      platform:  selectedPlatform,
+      sourceUrl: url,
+      embedUrl:  parsed.embedUrl,
+      tweetId:   parsed.tweetId || null,
+      embedType: parsed.type,
+      title, desc,
+      author: session ? session.name : 'WTC Team'
+    });
+
+    closeModal();
+    this.reset();
+    document.getElementById('modalAlert').innerHTML = '';
+    renderVlog();
+  });
+
+  // ── Render ──────────────────────────────────────────────────────────────────
+  const platformLabel = { youtube:'YouTube', facebook:'Facebook', tiktok:'TikTok', twitter:'X / Twitter' };
+  const platformIcon  = { youtube:'▶', facebook:'f', tiktok:'♪', twitter:'𝕏' };
+
+  function buildEmbed(video) {
+    if (video.embedType === 'tweet') {
+      return `<div class="tweet-wrap" id="tweet-${video.id}"></div>`;
+    }
+    return `<iframe src="${video.embedUrl}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe>`;
+  }
+
+  function renderVlog() {
+    const platform = document.getElementById('platformFilter').value;
+    const sort     = document.getElementById('sortFilter').value;
+    let videos     = DB.get('vlog');
+
+    if (platform) videos = videos.filter(v => v.platform === platform);
+    if (sort === 'oldest') videos = [...videos].reverse();
+
+    const grid  = document.getElementById('vlogGrid');
+    const empty = document.getElementById('vlogEmpty');
+
+    grid.innerHTML = '';
+
+    if (!videos.length) {
+      grid.appendChild(empty);
+      empty.style.display = '';
+      return;
+    }
+    empty.style.display = 'none';
+
+    videos.forEach(v => {
+      const card = document.createElement('div');
+      card.className = 'vlog-card';
+      card.innerHTML = `
+        <div class="vlog-embed">${buildEmbed(v)}</div>
+        <div class="vlog-body">
+          <span class="vlog-platform platform-${v.platform}">${platformIcon[v.platform]} ${platformLabel[v.platform]}</span>
+          <h3 class="vlog-title">${v.title}</h3>
+          ${v.desc ? `<p class="vlog-desc">${v.desc}</p>` : ''}
+          <div class="vlog-meta">
+            Posted ${new Date(v.createdAt).toLocaleDateString()}
+            ${v.author ? ` · ${v.author}` : ''}
+            <a href="${v.sourceUrl}" target="_blank" rel="noopener" style="margin-left:.75rem;color:var(--gold);font-size:.78rem;">Open original ↗</a>
+            ${Auth.isLoggedIn() ? `<button onclick="removeVideo('${v.id}')" style="background:none;border:none;color:var(--gray);cursor:pointer;font-size:.75rem;margin-left:.75rem;">✕ Remove</button>` : ''}
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Hydrate Twitter embeds
+    if (typeof twttr !== 'undefined' && twttr.widgets) {
+      twttr.widgets.load();
+    } else {
+      videos.filter(v => v.embedType === 'tweet').forEach(v => {
+        const wrap = document.getElementById(`tweet-${v.id}`);
+        if (!wrap) return;
+        const blockquote = document.createElement('blockquote');
+        blockquote.className = 'twitter-tweet';
+        blockquote.setAttribute('data-dnt', 'true');
+        const a = document.createElement('a');
+        a.href = v.sourceUrl;
+        blockquote.appendChild(a);
+        wrap.appendChild(blockquote);
+      });
+      if (videos.some(v => v.embedType === 'tweet') && !document.getElementById('twitterWidgetScript')) {
+        const s = document.createElement('script');
+        s.id  = 'twitterWidgetScript';
+        s.src = 'https://platform.twitter.com/widgets.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    }
+  }
+
+  function removeVideo(id) {
+    if (!Auth.isLoggedIn()) return;
+    if (!confirm('Remove this video?')) return;
+    const videos = DB.get('vlog').filter(v => v.id !== id);
+    DB.set('vlog', videos);
+    renderVlog();
+  }
+
+  ['platformFilter','sortFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('change', renderVlog);
+  });
+
+  renderVlog();
+</script>
+</body>
+</html>

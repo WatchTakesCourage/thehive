@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Watch Takes Courage</title>
+  <meta name="description" content="Learn about Watch Takes Courage, Inc. — a 501(c)(3) nonprofit dedicated to court observation, judicial accountability, and protecting vulnerable populations in Georgia." />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.75rem; }
+    .team-card { background: var(--white); border-radius: 10px; padding: 1.75rem 1.5rem; box-shadow: var(--shadow); text-align: center; transition: var(--transition); }
+    .team-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .team-avatar { width: 72px; height: 72px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1rem; }
+    .team-name { font-weight: 700; color: var(--navy); }
+    .team-title { font-size: .83rem; color: var(--gold); margin-top: .2rem; }
+    .team-bio { font-size: .85rem; color: var(--gray-dark); margin-top: .6rem; }
+    .value-card { background: var(--white); border-radius: 10px; padding: 1.75rem; box-shadow: var(--shadow); border-top: 4px solid var(--gold); }
+    .value-card h3 { color: var(--navy); margin-bottom: .5rem; }
+    .donate-box { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); border-radius: 12px; padding: 3rem; color: var(--white); text-align: center; }
+    .donate-box h2 { color: var(--white); margin-bottom: .75rem; }
+    .donate-box p { color: #8892b0; max-width: 520px; margin: 0 auto 2rem; }
+    .donate-amounts { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .donate-btn { padding: .65rem 1.5rem; border: 2px solid rgba(255,255,255,.3); border-radius: var(--radius); color: var(--white); background: transparent; cursor: pointer; font-weight: 600; font-size: .95rem; transition: var(--transition); }
+    .donate-btn:hover, .donate-btn.selected { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--cream-dark); }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-dot { position: absolute; left: -2rem; top: .3rem; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--gold); }
+    .timeline-year { font-size: .78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .08em; }
+    .timeline-item h4 { color: var(--navy); margin: .2rem 0 .3rem; }
+    .timeline-item p { font-size: .88rem; }
+    @media(max-width:768px){ .donate-box { padding: 2rem 1.25rem; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo.png" alt="Watch Takes Courage" class="navbar-logo-img" />
+    <div class="navbar-title">Watch Takes Courage<span>Court Watch &amp; Advocacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="volunteers.html">Volunteer</a></li>
+    <li><a href="vlog.html">Vlog</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li id="navAuthItem"><a href="login.html" class="nav-cta">Enter The Hive</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-header">
+  <h1>About Watch Takes Courage</h1>
+  <p>A 501(c)(3) nonprofit built on the belief that a watched courtroom is a fairer courtroom.</p>
+</div>
+
+<!-- MISSION -->
+<section class="section" id="mission">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center;">
+      <div>
+        <span class="overline" style="color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Our Mission</span>
+        <h2 style="margin:.6rem 0 1rem;">Dignity. Transparency. Accountability.</h2>
+        <p style="margin-bottom:1.25rem;font-size:1.05rem;line-height:1.8;">Watch Takes Courage, Inc. is committed to the protection of the public interest, the marginalized, the falsely accused, and the rights of children subjected to court proceedings.</p>
+        <p style="margin-bottom:1.25rem;">We believe that sunlight is the best disinfectant. By placing trained community observers in Georgia's courtrooms, we create accountability where it is most needed — not in the halls of power, but in the courtrooms where families are separated, people are imprisoned, and lives are irrevocably changed.</p>
+        <p>Our work is non-partisan and non-legal. We do not provide legal advice or representation. We observe, document, and advocate — and we do it with courage.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div class="value-card">
+          <h3>⚖️ Dignity</h3>
+          <p style="font-size:.9rem;">Every person who enters a courtroom deserves to be treated with dignity — regardless of their income, race, education, or status. We stand as witnesses to that principle.</p>
+        </div>
+        <div class="value-card">
+          <h3>🔍 Transparency</h3>
+          <p style="font-size:.9rem;">Public courts should be publicly observed. We train community members to document what happens inside courtrooms and make that information available to the public.</p>
+        </div>
+        <div class="value-card">
+          <h3>📣 Accountability</h3>
+          <p style="font-size:.9rem;">Judges and attorneys who know they are being watched behave differently. Accountability begins with observation and ends with reform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Who We Serve</span>
+      <h2>Protecting the Most Vulnerable</h2>
+      <p>Watch Takes Courage focuses its resources where the stakes are highest and the power imbalance is greatest.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">👶</div>
+        <h3>Children in Court</h3>
+        <p>Children subjected to custody battles, dependency proceedings, and termination of parental rights cases — whose futures are decided by strangers in a matter of minutes.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🔓</div>
+        <h3>The Falsely Accused</h3>
+        <p>Individuals facing criminal charges without adequate representation, navigating a system that is designed to process — not to protect — them.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">👴</div>
+        <h3>Elders &amp; the Disabled</h3>
+        <p>Vulnerable adults in guardianship and conservatorship proceedings who are at risk of exploitation, isolation, and loss of fundamental rights.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🏘️</div>
+        <h3>Families &amp; Homeowners</h3>
+        <p>Families facing eviction, foreclosure, or housing court — often without an attorney — against well-funded institutional adversaries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY / TIMELINE -->
+<section class="section">
+  <div class="container" style="max-width:800px;">
+    <div class="section-header">
+      <span class="overline">Our Story</span>
+      <h2>How We Got Here</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Founded</div>
+        <h4>Watch Takes Courage Is Born</h4>
+        <p>Founded by advocates who had personally experienced the opacity and inequity of Georgia's court system, WTC began as a small coalition of courtroom observers in metro Atlanta.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">501(c)(3) Status</div>
+        <h4>Nonprofit Recognition</h4>
+        <p>Watch Takes Courage, Inc. received official 501(c)(3) nonprofit status, allowing us to grow our observer network and pursue grant funding for expanded court-watch programs.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">The Hive Launches</div>
+        <h4>Community Platform Established</h4>
+        <p>We launched The Hive, our internal community platform, giving volunteers tools to coordinate observer assignments, share resources, and communicate in real time.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Statewide Expansion</div>
+        <h4>Growing Across Georgia</h4>
+        <p>WTC expanded from a single-county operation to a statewide presence, with active observer chapters in Fulton, DeKalb, Cobb, Gwinnett, and Chatham counties.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Today</div>
+        <h4>Accountability Platform Launch</h4>
+        <p>We launched this digital accountability platform — giving the public the tools to rate judges and attorneys, log cases, volunteer, and access aggregated accountability reports for the first time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section section-alt" id="team">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Leadership</span>
+      <h2>The Team Behind WTC</h2>
+      <p>Our leadership team brings together advocates, legal professionals, social workers, and community organizers united by a common purpose.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👩‍⚖️</div>
+        <div class="team-name">Executive Director</div>
+        <div class="team-title">Watch Takes Courage, Inc.</div>
+        <p class="team-bio">Founder and driving force behind WTC's court-watch mission. Over a decade of community advocacy experience in Georgia.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🧑‍💼</div>
+        <div class="team-name">Director of Operations</div>
+        <div class="team-title">Observer Network</div>
+        <p class="team-bio">Coordinates volunteer recruitment, orientation, and observer assignments across all active Georgia counties.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍💻</div>
+        <div class="team-name">Data &amp; Research Lead</div>
+        <div class="team-title">Accountability Reports</div>
+        <p class="team-bio">Manages case documentation, data analysis, and the production of public accountability reports from our observer network.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🧑‍🤝‍🧑</div>
+        <div class="team-name">Community Outreach</div>
+        <div class="team-title">The Hive &amp; Partnerships</div>
+        <p class="team-bio">Builds relationships with affected families, partner nonprofits, and community leaders throughout Georgia.</p>
+      </div>
+    </div>
+    <p class="text-center mt-4" style="color:var(--gray);font-size:.9rem;margin-top:2rem;">Interested in joining our leadership team or board of directors? <a href="mailto:info@watchtakescourage.org">Get in touch →</a></p>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="section" id="donate">
+  <div class="container">
+    <div class="donate-box">
+      <h2>Support Our Work</h2>
+      <p>Watch Takes Courage is funded entirely by donations from individuals who believe in judicial accountability and community oversight. Your contribution directly supports observer training, platform operations, and family support services.</p>
+      <div class="donate-amounts">
+        <button class="donate-btn" onclick="selectAmount(this,'25')">$25</button>
+        <button class="donate-btn selected" onclick="selectAmount(this,'50')">$50</button>
+        <button class="donate-btn" onclick="selectAmount(this,'100')">$100</button>
+        <button class="donate-btn" onclick="selectAmount(this,'250')">$250</button>
+        <button class="donate-btn" onclick="selectAmount(this,'500')">$500</button>
+      </div>
+      <div style="display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;gap:.5rem;">
+          <span style="color:#8892b0;font-size:.9rem;">Other amount: $</span>
+          <input type="number" id="customAmount" class="form-control" style="width:90px;display:inline-block;" placeholder="—" min="1" />
+        </div>
+        <div style="display:flex;gap:.75rem;">
+          <label style="display:flex;align-items:center;gap:.4rem;color:#8892b0;font-size:.9rem;cursor:pointer;font-weight:400;"><input type="radio" name="donFreq" value="once" checked /> One-time</label>
+          <label style="display:flex;align-items:center;gap:.4rem;color:#8892b0;font-size:.9rem;cursor:pointer;font-weight:400;"><input type="radio" name="donFreq" value="monthly" /> Monthly</label>
+        </div>
+      </div>
+      <div id="donateMsg" style="margin-bottom:1rem;"></div>
+      <button class="btn btn-primary" onclick="submitDonate()" style="padding:.85rem 3rem;font-size:1rem;">Donate to WTC</button>
+      <p style="color:#8892b0;font-size:.8rem;margin-top:1.25rem;">Watch Takes Courage, Inc. is a 501(c)(3) nonprofit. Donations may be tax-deductible. EIN available upon request.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;">
+      <div>
+        <span class="overline" style="color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Get In Touch</span>
+        <h2 style="margin:.6rem 0 1rem;">Contact Us</h2>
+        <p style="margin-bottom:2rem;">Have a question, media inquiry, or partnership opportunity? We'd love to hear from you.</p>
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">📧</div>
+            <div>
+              <strong style="color:var(--navy);">General Inquiries</strong>
+              <p style="font-size:.9rem;margin-top:.2rem;"><a href="mailto:info@watchtakescourage.org">info@watchtakescourage.org</a></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">🙋</div>
+            <div>
+              <strong style="color:var(--navy);">Volunteer</strong>
+              <p style="font-size:.9rem;margin-top:.2rem;"><a href="volunteers.html">Complete our volunteer application →</a></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">📋</div>
+            <div>
+              <strong style="color:var(--navy);">Case Evaluation</strong>
+              <p style="font-size:.9rem;margin-top:.2rem;"><a href="cases.html#evaluate">Submit a case evaluation request →</a></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">📍</div>
+            <div>
+              <strong style="color:var(--navy);">Service Area</strong>
+              <p style="font-size:.9rem;margin-top:.2rem;">Primarily serving Georgia. Expanding nationally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-section" style="max-width:100%;margin:0;">
+        <h3 style="color:var(--navy);margin-bottom:1.5rem;">Send Us a Message</h3>
+        <div id="contactAlert"></div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name <span class="required">*</span></label>
+              <input type="text" class="form-control" id="ctName" required />
+            </div>
+            <div class="form-group">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" class="form-control" id="ctEmail" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject <span class="required">*</span></label>
+            <select class="form-control" id="ctSubject" required>
+              <option value="">Select…</option>
+              <option>General question</option>
+              <option>Volunteer inquiry</option>
+              <option>Case evaluation</option>
+              <option>Media / press</option>
+              <option>Partnership / collaboration</option>
+              <option>Donation / funding</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message <span class="required">*</span></label>
+            <textarea class="form-control" id="ctMessage" rows="5" required placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:.75rem;"><img src="assets/logo.png" alt="WTC" style="width:36px;height:36px;border-radius:6px;object-fit:contain;border:1px solid var(--yellow);background:var(--black-mid);padding:2px;"><span style="color:var(--white);font-size:1.1rem;font-weight:800;">Watch Takes Courage</span></div>
+        <p>A 501(c)(3) nonprofit dedicated to court observation, judicial accountability, and protecting vulnerable populations in Georgia's judicial system.</p>
+        <p style="margin-top:.75rem;">Contact: <a href="mailto:info@watchtakescourage.org">info@watchtakescourage.org</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="judges.html">Rate Judges</a></li>
+          <li><a href="lawyers.html">Rate Attorneys</a></li>
+          <li><a href="cases.html">Case Log</a></li>
+          <li><a href="cases.html#reports">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="volunteers.html">Volunteer</a></li>
+          <li><a href="volunteers.html#hive">The Hive</a></li>
+          <li><a href="cases.html#evaluate">Case Evaluation</a></li>
+          <li><a href="about.html#donate">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <ul>
+          <li><a href="about.html#mission">Mission</a></li>
+          <li><a href="about.html#team">Leadership</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Watch Takes Courage, Inc. All rights reserved. &nbsp;·&nbsp; 501(c)(3) Nonprofit</span>
+      <span style="color:var(--white);font-weight:700;">Dignity · Transparency · Accountability</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let selectedAmount = '50';
+  function selectAmount(btn, amount) {
+    document.querySelectorAll('.donate-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedAmount = amount;
+    document.getElementById('customAmount').value = '';
+  }
+
+  function submitDonate() {
+    const custom = document.getElementById('customAmount').value;
+    const amount = custom ? custom : selectedAmount;
+    const freq   = document.querySelector('input[name="donFreq"]:checked').value;
+    if (!amount || isNaN(amount) || Number(amount) <= 0) {
+      showAlert(document.getElementById('donateMsg'), 'warning', 'Please select or enter a valid donation amount.');
+      return;
+    }
+    showAlert(document.getElementById('donateMsg'), 'success', `Thank you for your ${freq === 'monthly' ? 'monthly ' : ''}$${amount} donation! Secure payment processing coming soon. To donate now, email info@watchtakescourage.org.`);
+  }
+
+  document.getElementById('customAmount').addEventListener('input', function() {
+    if (this.value) {
+      document.querySelectorAll('.donate-btn').forEach(b => b.classList.remove('selected'));
+      selectedAmount = this.value;
+    }
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name    = document.getElementById('ctName').value.trim();
+    const email   = document.getElementById('ctEmail').value.trim();
+    const subject = document.getElementById('ctSubject').value;
+    const message = document.getElementById('ctMessage').value.trim();
+    if (!name || !email || !subject || !message) {
+      showAlert(document.getElementById('contactAlert'), 'warning', 'Please fill in all required fields.');
+      return;
+    }
+    DB.add('messages', { name, email, subject, message });
+    this.reset();
+    showAlert(document.getElementById('contactAlert'), 'success', `Thanks, ${name}! Your message has been received. We'll respond to ${email} within 2–3 business days.`);
+  });
+</script>
+</body>
+</html>

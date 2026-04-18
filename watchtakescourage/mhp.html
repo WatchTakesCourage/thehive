@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate Mental Health Professionals — Watch Takes Courage</title>
+  <meta name="description" content="Rate and review court-appointed mental health professionals in Georgia. Submit your firsthand experience to build community accountability." />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .mhp-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-left: 4px solid #7c5cbf;
+    }
+    .mhp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .mhp-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+    .mhp-name { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .mhp-meta { font-size: .83rem; color: var(--gray); margin-top: .2rem; }
+    .mhp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .review-item { border-top: 1px solid var(--cream-dark); padding-top: 1rem; margin-top: 1rem; font-size: .88rem; }
+    .review-author { font-weight: 600; color: var(--navy-light); }
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:2000; align-items:center; justify-content:center; padding:1rem; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:var(--white); border-radius:12px; padding:2.5rem; max-width:600px; width:100%; max-height:90vh; overflow-y:auto; position:relative; box-shadow:var(--shadow-lg); }
+    .modal-close { position:absolute; top:1rem; right:1.25rem; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--gray); }
+    .modal-close:hover { color:var(--navy); }
+    .avg-score { font-size:2.2rem; font-weight:800; color:#7c5cbf; line-height:1; }
+  </style>
+</head>
+<body>
+
+<script src="js/auth.js"></script>
+<script>Auth.guard();</script>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo.png" alt="Watch Takes Courage" class="navbar-logo-img" />
+    <div class="navbar-title">Watch Takes Courage<span>Court Watch &amp; Advocacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="judges.html">Rate Judges</a></li>
+    <li><a href="lawyers.html">Rate Attorneys</a></li>
+    <li><a href="mhp.html" class="active">Rate MH Professionals</a></li>
+    <li><a href="cases.html">Case Log</a></li>
+    <li><a href="members.html">The Hive</a></li>
+    <li><a href="vlog.html">Vlog</a></li>
+    <li><a href="volunteers.html">Volunteer</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><button onclick="Auth.logout()" class="btn btn-primary btn-sm" style="margin-left:.5rem;">Log Out</button></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-header">
+  <h1>🧠 Rate Mental Health Professionals</h1>
+  <p>Share your firsthand experience with court-appointed or case-involved mental health professionals to build a transparent accountability record in Georgia.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="alert alert-info">
+      <span>ℹ️</span>
+      <span><strong>Disclaimer:</strong> Ratings and reviews reflect personal experiences and opinions of community members. Watch Takes Courage does not verify individual submissions. This information is provided for advocacy and accountability purposes only, not as professional or legal advice.</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex flex-wrap gap-2 items-center justify-between mb-4" style="margin-bottom:1.5rem;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <div class="search-input">
+          <input type="text" id="mhpSearch" class="form-control" placeholder="Search by name or county…" />
+        </div>
+        <select id="mhpCountyFilter" class="form-control" style="max-width:180px;">
+          <option value="">All Counties</option>
+          <option>Chatham</option><option>Cherokee</option><option>Clayton</option><option>Cobb</option><option>Columbia</option><option>Coweta</option><option>DeKalb</option><option>Forsyth</option><option>Fulton</option><option>Gwinnett</option><option>Hall</option><option>Haralson</option><option>Henry</option><option>Macon-Bibb</option><option>Muscogee</option><option>Newton</option><option>Paulding</option><option>Richmond</option><option>Rockdale</option><option>Other</option>
+        </select>
+        <select id="mhpRoleFilter" class="form-control" style="max-width:200px;">
+          <option value="">All Roles</option>
+          <option>Guardian ad Litem</option>
+          <option>Custody Evaluator</option>
+          <option>Court-Appointed Psychologist</option>
+          <option>Court-Appointed Psychiatrist</option>
+          <option>Forensic Social Worker</option>
+          <option>Therapist / Counselor</option>
+          <option>Parenting Coordinator</option>
+          <option>Other</option>
+        </select>
+        <select id="mhpSortFilter" class="form-control" style="max-width:180px;">
+          <option value="newest">Newest First</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+          <option value="most">Most Reviews</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="openMhpModal()">+ Rate a Professional</button>
+    </div>
+
+    <!-- MHP Cards -->
+    <div class="mhp-grid" id="mhpGrid">
+      <div class="text-center" style="grid-column:1/-1;padding:3rem;color:var(--gray);" id="mhpEmpty">
+        <p style="font-size:2rem;">🧠</p>
+        <p style="margin-top:.75rem;">No reviews yet. Be the first to submit a rating.</p>
+        <button class="btn btn-primary mt-2" onclick="openMhpModal()" style="margin-top:1rem;">Rate a Professional</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADD MHP MODAL -->
+<div class="modal-overlay" id="mhpModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeMhpModal()">✕</button>
+    <h2 style="color:var(--navy);margin-bottom:.5rem;">Rate a Mental Health Professional</h2>
+    <p style="font-size:.9rem;margin-bottom:1.75rem;">Your review contributes to accountability. All submissions are public.</p>
+
+    <div id="mhpFormAlert"></div>
+
+    <form id="mhpForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" class="form-control" id="mName" placeholder="Dr. Jane Smith" required />
+        </div>
+        <div class="form-group">
+          <label>Role / Title <span class="required">*</span></label>
+          <select class="form-control" id="mRole" required>
+            <option value="">Select…</option>
+            <option>Guardian ad Litem</option>
+            <option>Custody Evaluator</option>
+            <option>Court-Appointed Psychologist</option>
+            <option>Court-Appointed Psychiatrist</option>
+            <option>Forensic Social Worker</option>
+            <option>Therapist / Counselor</option>
+            <option>Parenting Coordinator</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>County <span class="required">*</span></label>
+          <select class="form-control" id="mCounty" required>
+            <option value="">Select…</option>
+            <option>Chatham</option><option>Cherokee</option><option>Clayton</option><option>Cobb</option><option>Columbia</option><option>Coweta</option><option>DeKalb</option><option>Forsyth</option><option>Fulton</option><option>Gwinnett</option><option>Hall</option><option>Haralson</option><option>Henry</option><option>Macon-Bibb</option><option>Muscogee</option><option>Newton</option><option>Paulding</option><option>Richmond</option><option>Rockdale</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Case Type</label>
+          <select class="form-control" id="mCaseType">
+            <option value="">Select…</option>
+            <option>Family / Custody</option><option>Child Welfare / DFCS</option>
+            <option>Criminal</option><option>Probate / Guardianship</option>
+            <option>Juvenile</option><option>Civil</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Overall Rating <span class="required">*</span></label>
+        <div class="star-rating" id="mRatingWrap">
+          <input type="radio" name="mRating" id="mStar5" value="5" /><label for="mStar5" title="5 stars">★</label>
+          <input type="radio" name="mRating" id="mStar4" value="4" /><label for="mStar4" title="4 stars">★</label>
+          <input type="radio" name="mRating" id="mStar3" value="3" /><label for="mStar3" title="3 stars">★</label>
+          <input type="radio" name="mRating" id="mStar2" value="2" /><label for="mStar2" title="2 stars">★</label>
+          <input type="radio" name="mRating" id="mStar1" value="1" /><label for="mStar1" title="1 star">★</label>
+        </div>
+      </div>
+
+      <div class="form-row" style="grid-template-columns:1fr 1fr 1fr;">
+        <div class="form-group">
+          <label>Ethics (1-5)</label>
+          <select class="form-control" id="mEthics">
+            <option value="">—</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Objectivity (1-5)</label>
+          <select class="form-control" id="mObjectivity">
+            <option value="">—</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Professionalism (1-5)</label>
+          <select class="form-control" id="mProfessionalism">
+            <option value="">—</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Was this professional court-appointed?</label>
+        <select class="form-control" id="mCourtAppointed">
+          <option value="">Select…</option>
+          <option>Yes — court-appointed</option>
+          <option>Yes — appointed by one party</option>
+          <option>No — retained privately</option>
+          <option>Unknown</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Your Review <span class="required">*</span></label>
+        <textarea class="form-control" id="mReview" rows="4" placeholder="Describe your experience. Be factual and specific about conduct, bias, or impact on the case…" required></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Case Number (optional)</label>
+          <input type="text" class="form-control" id="mCaseNum" placeholder="e.g. 2024-CV-001234" />
+        </div>
+        <div class="form-group">
+          <label>Year of Involvement</label>
+          <select class="form-control" id="mYear">
+            <option value="">Select…</option>
+            <option>2024</option><option>2023</option><option>2022</option>
+            <option>2021</option><option>2020</option><option>Earlier</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Name / Handle</label>
+        <input type="text" class="form-control" id="mAuthor" placeholder="Anonymous" />
+      </div>
+
+      <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:.5rem;">
+        <button type="button" class="btn btn-outline" style="color:var(--gray);border-color:var(--gray-light);" onclick="closeMhpModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2024 Watch Takes Courage, Inc. · 501(c)(3) Nonprofit</span>
+      <span><a href="index.html" style="color:var(--gold);">← Back to Home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  function openMhpModal()  { document.getElementById('mhpModal').classList.add('open'); }
+  function closeMhpModal() { document.getElementById('mhpModal').classList.remove('open'); }
+
+  document.getElementById('mhpModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeMhpModal();
+  });
+
+  function getSelectedRating() {
+    const checked = document.querySelector('input[name="mRating"]:checked');
+    return checked ? parseInt(checked.value) : null;
+  }
+
+  document.getElementById('mhpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name   = document.getElementById('mName').value.trim();
+    const role   = document.getElementById('mRole').value;
+    const county = document.getElementById('mCounty').value;
+    const review = document.getElementById('mReview').value.trim();
+    const rating = getSelectedRating();
+
+    if (!name || !role || !county || !review || !rating) {
+      showAlert(document.getElementById('mhpFormAlert'), 'warning', 'Please fill in all required fields and select a star rating.');
+      return;
+    }
+
+    const entry = {
+      name, role, county, review, rating,
+      caseType:       document.getElementById('mCaseType').value,
+      ethics:         document.getElementById('mEthics').value,
+      objectivity:    document.getElementById('mObjectivity').value,
+      professionalism:document.getElementById('mProfessionalism').value,
+      courtAppointed: document.getElementById('mCourtAppointed').value,
+      caseNum:        document.getElementById('mCaseNum').value.trim(),
+      year:           document.getElementById('mYear').value,
+      author:         document.getElementById('mAuthor').value.trim() || 'Anonymous'
+    };
+
+    DB.add('mhp', entry);
+    closeMhpModal();
+    this.reset();
+    renderMhp();
+  });
+
+  function renderMhp() {
+    const search = document.getElementById('mhpSearch').value.toLowerCase();
+    const county = document.getElementById('mhpCountyFilter').value;
+    const role   = document.getElementById('mhpRoleFilter').value;
+    const sort   = document.getElementById('mhpSortFilter').value;
+    let entries  = DB.get('mhp');
+
+    if (search) entries = entries.filter(m => m.name.toLowerCase().includes(search) || m.county.toLowerCase().includes(search));
+    if (county) entries = entries.filter(m => m.county === county);
+    if (role)   entries = entries.filter(m => m.role === role);
+
+    if (sort === 'highest') entries.sort((a,b) => b.rating - a.rating);
+    else if (sort === 'lowest') entries.sort((a,b) => a.rating - b.rating);
+
+    // Group by name + role + county
+    const grouped = {};
+    entries.forEach(m => {
+      const key = m.name.toLowerCase() + '|' + m.role + '|' + m.county;
+      if (!grouped[key]) grouped[key] = { ...m, reviews: [] };
+      grouped[key].reviews.push(m);
+    });
+
+    const grid  = document.getElementById('mhpGrid');
+    const empty = document.getElementById('mhpEmpty');
+    const cards = Object.values(grouped);
+
+    if (sort === 'most') cards.sort((a,b) => b.reviews.length - a.reviews.length);
+
+    grid.innerHTML = '';
+
+    if (cards.length === 0) {
+      grid.appendChild(empty);
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+
+    cards.forEach(mhp => {
+      const avg = (mhp.reviews.reduce((s,r) => s + r.rating, 0) / mhp.reviews.length).toFixed(1);
+      const card = document.createElement('div');
+      card.className = 'mhp-card';
+      card.innerHTML = `
+        <div class="mhp-card-header">
+          <div>
+            <div class="mhp-name">${mhp.name}</div>
+            <div class="mhp-meta">${mhp.role} · ${mhp.county} County</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="avg-score">${avg}</div>
+            <div class="stars-display" style="font-size:.9rem;">${starDisplay(Math.round(avg))}</div>
+            <div style="font-size:.78rem;color:var(--gray);margin-top:.15rem;">${mhp.reviews.length} review${mhp.reviews.length !== 1 ? 's' : ''}</div>
+          </div>
+        </div>
+        ${mhp.caseType ? `<span class="badge badge-blue">${mhp.caseType}</span>` : ''}
+        ${mhp.courtAppointed ? `<span class="badge badge-gray" style="margin-left:.35rem;">${mhp.courtAppointed}</span>` : ''}
+        ${mhp.reviews.slice(0,2).map(r => `
+          <div class="review-item">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+              <div>
+                <span class="stars-display" style="font-size:.85rem;">${starDisplay(r.rating)}</span>
+                ${r.year ? `<span style="font-size:.78rem;color:var(--gray);margin-left:.5rem;">${r.year}</span>` : ''}
+              </div>
+              <span class="review-author">${r.author}</span>
+            </div>
+            <p style="margin-top:.4rem;color:var(--gray-dark);font-size:.87rem;">${r.review.length > 180 ? r.review.slice(0,180) + '…' : r.review}</p>
+          </div>
+        `).join('')}
+        ${mhp.reviews.length > 2 ? `<p style="font-size:.82rem;color:#7c5cbf;margin-top:.75rem;">+ ${mhp.reviews.length - 2} more review${mhp.reviews.length - 2 !== 1 ? 's' : ''}</p>` : ''}
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  ['mhpSearch','mhpCountyFilter','mhpRoleFilter','mhpSortFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderMhp);
+    document.getElementById(id).addEventListener('change', renderMhp);
+  });
+
+  renderMhp();
+</script>
+</body>
+</html>

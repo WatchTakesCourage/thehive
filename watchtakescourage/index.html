@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch Takes Courage — Court Watch &amp; Accountability</title>
+  <meta name="description" content="Watch Takes Courage is a 501(c)(3) nonprofit dedicated to court observation, judicial accountability, and protecting the marginalized within Georgia's judicial system." />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .value-list { list-style: none; }
+    .value-list li { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.95rem; }
+    .value-list li::before { content: '⚖️'; flex-shrink: 0; margin-top: 0.1rem; }
+    .cta-box { background: linear-gradient(135deg, var(--black) 0%, var(--black-light) 100%); border-radius: 12px; padding: 3.5rem 2.5rem; text-align: center; }
+    .cta-box h2 { color: var(--white); margin-bottom: 1rem; }
+    .cta-box p  { color: #aaaaaa; max-width: 540px; margin: 0 auto 2rem; }
+    @media(max-width:768px){ .about-split { grid-template-columns: 1fr; gap: 2rem; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo.png" alt="Watch Takes Courage" class="navbar-logo-img" />
+    <div class="navbar-title">Watch Takes Courage<span>Court Watch &amp; Advocacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="volunteers.html">Volunteer</a></li>
+    <li><a href="vlog.html">Vlog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li id="navAuthItem"><a href="login.html" class="nav-cta">Enter The Hive</a></li>
+  </ul>
+  <div class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="assets/logo.png" alt="Watch Takes Courage" class="hero-logo" />
+  <div class="hero-badge">501(c)(3) Nonprofit · Georgia</div>
+  <h1><em>Dignity. Transparency.</em><br>Accountability.</h1>
+  <p>Watch Takes Courage is a national court-watch platform protecting the marginalized, the falsely accused, and children subjected to court proceedings — through observation, documentation, and reform.</p>
+  <div class="hero-actions">
+    <a href="volunteers.html" class="btn btn-primary">Become an Observer</a>
+    <a href="cases.html" class="btn btn-outline">Log a Case</a>
+  </div>
+</section>
+
+<!-- MISSION PILLARS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Our Mission</span>
+      <h2>How We Protect the Public Interest</h2>
+      <p>Four pillars guide every action Watch Takes Courage takes inside and outside the courtroom.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">👁️</div>
+        <h3>Observe</h3>
+        <p>Train and deploy courtroom observers who monitor proceedings for irregularities, procedural violations, and rights abuses.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">📋</div>
+        <h3>Document</h3>
+        <p>Record case outcomes, judicial conduct, and attorney behavior to build an evidentiary record for accountability and systemic reform.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">📢</div>
+        <h3>Advocate</h3>
+        <p>Amplify the voices of the marginalized and falsely accused, connecting them to legal resources and policy-reform efforts.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🏛️</div>
+        <h3>Reform</h3>
+        <p>Use aggregated data and case evidence to push for legislative and judicial reform that protects vulnerable populations in Georgia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section section-dark stats-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Platform Activity</span>
+      <h2>Watch Takes Courage by the Numbers</h2>
+      <p>Our community of observers, advocates, and families is growing every day.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" data-counter="0" id="stat-cases">0</div>
+        <div class="stat-label">Cases Logged</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-counter="0" id="stat-judges">0</div>
+        <div class="stat-label">Judges Rated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-counter="0" id="stat-lawyers">0</div>
+        <div class="stat-label">Attorneys Rated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-counter="0" id="stat-volunteers">0</div>
+        <div class="stat-label">Volunteers Registered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SPLIT -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="about-split">
+      <div>
+        <span class="overline" style="color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">Who We Are</span>
+        <h2 style="margin-top:.6rem;margin-bottom:1rem;">Standing Between the Vulnerable and an Unchecked System</h2>
+        <p style="margin-bottom:1.5rem;">Watch Takes Courage, Inc. is a 501(c)(3) nonprofit founded on the belief that a watched courtroom is a fairer courtroom. We recruit and train community observers who attend hearings, document what happens, and report irregularities — creating a public record that judges, attorneys, and policymakers cannot ignore.</p>
+        <ul class="value-list">
+          <li>Protecting children subjected to custody and family-court proceedings</li>
+          <li>Defending the rights of the falsely accused and over-prosecuted</li>
+          <li>Shining light on attorneys and judges whose conduct falls short</li>
+          <li>Empowering families with tools, resources, and a community</li>
+        </ul>
+        <a href="about.html" class="btn btn-navy mt-3">Learn More About WTC</a>
+      </div>
+      <div style="background:var(--cream);border-radius:12px;padding:2.5rem;border:1px solid var(--cream-dark);">
+        <h3 style="color:var(--navy);margin-bottom:1.5rem;">Our Focus Areas</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">👶</div>
+            <div><strong style="color:var(--navy);">Family &amp; Dependency Courts</strong><p style="font-size:.88rem;margin-top:.2rem;">Monitoring cases involving children, custody disputes, and termination of parental rights.</p></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">⚖️</div>
+            <div><strong style="color:var(--navy);">Criminal &amp; Civil Courts</strong><p style="font-size:.88rem;margin-top:.2rem;">Observing proceedings for due-process violations, bias, and procedural irregularities.</p></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">🏠</div>
+            <div><strong style="color:var(--navy);">Housing &amp; Foreclosure Courts</strong><p style="font-size:.88rem;margin-top:.2rem;">Protecting homeowners and tenants from unlawful proceedings and predatory practices.</p></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="background:var(--navy);color:var(--gold);border-radius:8px;padding:.6rem .8rem;font-size:1.2rem;flex-shrink:0;">📜</div>
+            <div><strong style="color:var(--navy);">Probate &amp; Guardianship</strong><p style="font-size:.88rem;margin-top:.2rem;">Watching over elder-law cases where the vulnerable are at greatest risk of exploitation.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE CARDS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Platform Features</span>
+      <h2>Everything You Need to Watch, Report, and Advocate</h2>
+      <p>Our tools make it easy to participate in the accountability movement from anywhere in Georgia.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>⭐ Rate Judges</h3>
+        <p>Share your firsthand experience with Georgia judges. Your ratings build a community-sourced accountability record that promotes transparency in the judiciary.</p>
+        <a href="judges.html" class="btn btn-navy btn-sm">View &amp; Rate Judges →</a>
+      </div>
+      <div class="feature-card">
+        <h3>🧑‍⚖️ Rate Attorneys</h3>
+        <p>Hold attorneys accountable by rating their conduct, professionalism, and effectiveness. Help others find trustworthy representation.</p>
+        <a href="lawyers.html" class="btn btn-navy btn-sm">View &amp; Rate Attorneys →</a>
+      </div>
+      <div class="feature-card">
+        <h3>📁 Log a Case</h3>
+        <p>Submit and track court cases with detailed observations. Every entry contributes to a growing database that supports advocacy and reform.</p>
+        <a href="cases.html" class="btn btn-navy btn-sm">Log a Case →</a>
+      </div>
+      <div class="feature-card">
+        <h3>🙋 Volunteer</h3>
+        <p>Join our network of trained courtroom observers. No legal background required — just the courage to show up and take notes.</p>
+        <a href="volunteers.html" class="btn btn-navy btn-sm">Sign Up to Volunteer →</a>
+      </div>
+      <div class="feature-card">
+        <h3>🔍 Case Evaluation</h3>
+        <p>Submit your case for a free initial evaluation by our team. We'll assess potential irregularities and connect you with appropriate resources.</p>
+        <a href="cases.html#evaluate" class="btn btn-navy btn-sm">Request Evaluation →</a>
+      </div>
+      <div class="feature-card">
+        <h3>📊 Accountability Reports</h3>
+        <p>Access aggregated data from our observer network. See trends, patterns, and outcomes across Georgia's court system.</p>
+        <a href="cases.html#reports" class="btn btn-navy btn-sm">View Reports →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to Make a Difference?</h2>
+      <p>Whether you want to observe a courtroom, log a case, or rate a judge — your participation creates accountability. Join the Watch Takes Courage community today.</p>
+      <div class="hero-actions">
+        <a href="volunteers.html" class="btn btn-primary">Become an Observer</a>
+        <a href="cases.html" class="btn btn-outline">Log a Case</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:.75rem;"><img src="assets/logo.png" alt="WTC" style="width:36px;height:36px;border-radius:6px;object-fit:contain;border:1px solid var(--yellow);background:var(--black-mid);padding:2px;"><span style="color:var(--white);font-size:1.1rem;font-weight:800;">Watch Takes Courage</span></div>
+        <p>A 501(c)(3) nonprofit dedicated to court observation, judicial accountability, and protecting vulnerable populations in Georgia's judicial system.</p>
+        <p style="margin-top:.75rem;">Contact: <a href="mailto:info@watchtakescourage.org">info@watchtakescourage.org</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="judges.html">Rate Judges</a></li>
+          <li><a href="lawyers.html">Rate Attorneys</a></li>
+          <li><a href="cases.html">Case Log</a></li>
+          <li><a href="cases.html#reports">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="volunteers.html">Volunteer</a></li>
+          <li><a href="volunteers.html#hive">The Hive</a></li>
+          <li><a href="cases.html#evaluate">Case Evaluation</a></li>
+          <li><a href="about.html#donate">Donate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <ul>
+          <li><a href="about.html">About WTC</a></li>
+          <li><a href="about.html#mission">Mission</a></li>
+          <li><a href="about.html#team">Leadership</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Watch Takes Courage, Inc. All rights reserved. &nbsp;·&nbsp; 501(c)(3) Nonprofit</span>
+      <span class="logo-text">Dignity · Transparency · Accountability</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Live stats from localStorage
+  function updateStats() {
+    document.getElementById('stat-cases').dataset.counter     = DB.get('cases').length;
+    document.getElementById('stat-judges').dataset.counter    = DB.get('judges').length;
+    document.getElementById('stat-lawyers').dataset.counter   = DB.get('lawyers').length;
+    document.getElementById('stat-volunteers').dataset.counter = DB.get('volunteers').length;
+  }
+  updateStats();
+</script>
+</body>
+</html>

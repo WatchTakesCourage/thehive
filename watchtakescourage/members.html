@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hive — Watch Takes Courage</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .member-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-left: 4px solid var(--yellow);
+      transition: var(--transition);
+    }
+    .member-card:hover { box-shadow: var(--shadow-lg); }
+    .member-card.pending { border-left-color: var(--gray); opacity: .85; }
+    .member-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--black); color: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; flex-shrink: 0;
+    }
+    .member-name { font-weight: 700; color: var(--black); }
+    .member-meta { font-size: .82rem; color: var(--gray); margin-top: .15rem; }
+    .welcome-bar {
+      background: var(--black);
+      border-bottom: 3px solid var(--yellow);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .welcome-bar p { color: var(--white); font-size: .9rem; margin: 0; }
+    .welcome-bar strong { color: var(--yellow); }
+    .member-grid { display: flex; flex-direction: column; gap: .85rem; }
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .quick-link-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      text-decoration: none;
+      border-top: 4px solid var(--yellow);
+      transition: var(--transition);
+      display: block;
+    }
+    .quick-link-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); color: var(--black); }
+    .quick-link-card .ql-icon { font-size: 2rem; margin-bottom: .6rem; }
+    .quick-link-card h4 { color: var(--black); margin-bottom: .3rem; }
+    .quick-link-card p { font-size: .83rem; margin: 0; }
+    .admin-section { background: var(--yellow-pale); border: 1px solid var(--yellow); border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; }
+    .admin-section h3 { color: var(--black); margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+<!-- Auth guard -->
+<script src="js/auth.js"></script>
+<script>Auth.guard();</script>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo.png" alt="Watch Takes Courage" class="navbar-logo-img" />
+    <div class="navbar-title">Watch Takes Courage<span>Court Watch &amp; Advocacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="judges.html">Rate Judges</a></li>
+    <li><a href="lawyers.html">Rate Attorneys</a></li>
+    <li><a href="cases.html">Case Log</a></li>
+    <li><a href="members.html" class="active">The Hive</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="vlog.html">Vlog</a></li>
+    <li><a href="volunteers.html">Volunteer</a></li>
+    <li><button onclick="Auth.logout()" class="btn btn-primary btn-sm" style="margin-left:.5rem;">Log Out</button></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- Welcome bar -->
+<div class="welcome-bar" id="welcomeBar">
+  <p>Welcome back, <strong id="welcomeName">Member</strong> &nbsp;·&nbsp; <span id="welcomeRole" style="color:#ccc;"></span></p>
+  <div style="display:flex;gap:.75rem;align-items:center;">
+    <span id="welcomeCounty" style="color:#ccc;font-size:.85rem;"></span>
+    <button onclick="Auth.logout()" class="btn btn-outline btn-sm">Log Out</button>
+  </div>
+</div>
+
+<div class="page-header">
+  <h1><img src="assets/bee.png" alt="Bee" style="height:1em;vertical-align:middle;margin-right:.4rem;"> The Hive</h1>
+  <p>Your WTC community hub — log cases, rate judges and attorneys, coordinate observations, and connect with the network.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Quick links -->
+    <div class="section-header" style="margin-bottom:2rem;">
+      <span class="overline">Members Only</span>
+      <h2>Your Member Tools</h2>
+    </div>
+    <div class="quick-links">
+      <a href="cases.html" class="quick-link-card">
+        <div class="ql-icon">📁</div>
+        <h4>Case Log</h4>
+        <p>Log and track court cases with full observations</p>
+      </a>
+      <a href="judges.html" class="quick-link-card">
+        <div class="ql-icon">⚖️</div>
+        <h4>Rate Judges</h4>
+        <p>Submit and view community ratings of Georgia judges</p>
+      </a>
+      <a href="lawyers.html" class="quick-link-card">
+        <div class="ql-icon">🧑‍⚖️</div>
+        <h4>Rate Attorneys</h4>
+        <p>Submit and view attorney accountability ratings</p>
+      </a>
+      <a href="mhp.html" class="quick-link-card">
+        <div class="ql-icon">🧠</div>
+        <h4>Rate MH Professionals</h4>
+        <p>Rate court-appointed mental health professionals</p>
+      </a>
+      <a href="#directory" class="quick-link-card">
+        <div class="ql-icon">📋</div>
+        <h4>Member Directory</h4>
+        <p>Connect with fellow observers and advocates</p>
+      </a>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Admin panel (visible to admins only) -->
+    <div class="admin-section" id="adminSection" style="display:none;">
+      <h3>⚙️ Admin Panel — Pending Approvals</h3>
+      <p style="font-size:.88rem;margin-bottom:1.25rem;">The following accounts are awaiting approval. Click <strong>Approve</strong> to grant access or <strong>Reject</strong> to remove the request.</p>
+      <div id="pendingList">
+        <p style="color:var(--gray);font-size:.9rem;">No pending requests.</p>
+      </div>
+    </div>
+
+    <!-- ── Hive Community ── -->
+    <div id="hive" style="margin-bottom:3rem;">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+
+        <!-- Left: resources & FAQ -->
+        <div>
+          <div style="background:var(--yellow-pale);border:1px solid var(--yellow);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;">
+            <h4 style="color:var(--black);margin-bottom:1rem;">🔗 Quick Resources</h4>
+            <div style="display:flex;flex-direction:column;gap:.6rem;">
+              <a href="cases.html" style="display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;background:var(--white);border-radius:6px;font-size:.88rem;color:var(--black);font-weight:500;">📁 <span>Case Log — submit &amp; track observations</span></a>
+              <a href="judges.html" style="display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;background:var(--white);border-radius:6px;font-size:.88rem;color:var(--black);font-weight:500;">⚖️ <span>Rate Judges — submit judicial accountability reviews</span></a>
+              <a href="lawyers.html" style="display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;background:var(--white);border-radius:6px;font-size:.88rem;color:var(--black);font-weight:500;">🧑‍⚖️ <span>Rate Attorneys — submit attorney reviews</span></a>
+              <a href="volunteers.html" style="display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;background:var(--white);border-radius:6px;font-size:.88rem;color:var(--black);font-weight:500;">🙋 <span>Volunteer Application — update your profile</span></a>
+              <a href="about.html#contact" style="display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;background:var(--white);border-radius:6px;font-size:.88rem;color:var(--black);font-weight:500;">📧 <span>Contact WTC leadership</span></a>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion-item open">
+              <div class="accordion-header">What is The Hive? <span class="chevron">▾</span></div>
+              <div class="accordion-body">The Hive is WTC's internal community hub for approved members and volunteers. It's where we share hearing schedules, coordinate observer assignments, celebrate wins, and support each other through difficult cases.</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Observer assignments &amp; schedules <span class="chevron">▾</span></div>
+              <div class="accordion-body">Hearing schedules and observer assignments are coordinated by WTC team leads and distributed via email to active observers. Contact <a href="mailto:info@watchtakescourage.org">info@watchtakescourage.org</a> to request an assignment or flag your availability.</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Training materials <span class="chevron">▾</span></div>
+              <div class="accordion-body">Observer training guides, courtroom protocol documents, and note-taking templates are emailed to members after orientation. Reach out to the WTC team if you need materials resent.</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">How do I report an observation? <span class="chevron">▾</span></div>
+              <div class="accordion-body">Use the <a href="cases.html">Case Log</a> to submit your observation notes after a hearing. Be as specific as possible — date, judge, attorneys, case number, and a factual account of what you observed.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: live stats + post a note -->
+        <div>
+          <div style="background:var(--black);border-radius:12px;padding:1.75rem;color:var(--white);margin-bottom:1.5rem;">
+            <h4 style="color:var(--yellow);margin-bottom:1.25rem;">📊 Platform Stats</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+              <div style="text-align:center;padding:.75rem;background:rgba(255,193,33,.08);border:1px solid rgba(255,193,33,.2);border-radius:8px;">
+                <div style="font-size:1.6rem;font-weight:800;color:var(--yellow);" id="hiveCasesCount">0</div>
+                <div style="font-size:.72rem;color:var(--white);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem;">Cases</div>
+              </div>
+              <div style="text-align:center;padding:.75rem;background:rgba(255,193,33,.08);border:1px solid rgba(255,193,33,.2);border-radius:8px;">
+                <div style="font-size:1.6rem;font-weight:800;color:var(--yellow);" id="hiveMembersCount">0</div>
+                <div style="font-size:.72rem;color:var(--white);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem;">Members</div>
+              </div>
+              <div style="text-align:center;padding:.75rem;background:rgba(255,193,33,.08);border:1px solid rgba(255,193,33,.2);border-radius:8px;">
+                <div style="font-size:1.6rem;font-weight:800;color:var(--yellow);" id="hiveJudgesCount">0</div>
+                <div style="font-size:.72rem;color:var(--white);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem;">Judge Reviews</div>
+              </div>
+              <div style="text-align:center;padding:.75rem;background:rgba(255,193,33,.08);border:1px solid rgba(255,193,33,.2);border-radius:8px;">
+                <div style="font-size:1.6rem;font-weight:800;color:var(--yellow);" id="hiveAttysCount">0</div>
+                <div style="font-size:.72rem;color:var(--white);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem;">Atty Reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Community message board -->
+          <div style="background:var(--white);border-radius:10px;padding:1.5rem;box-shadow:var(--shadow);">
+            <h4 style="color:var(--black);margin-bottom:1rem;">💬 Member Announcements</h4>
+            <div id="hiveMessages" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:.65rem;margin-bottom:1rem;"></div>
+            <form id="hivePostForm" novalidate>
+              <div style="display:flex;gap:.5rem;">
+                <input type="text" class="form-control" id="hivePostText" placeholder="Post an update or announcement…" maxlength="280" style="flex:1;" />
+                <button type="submit" class="btn btn-primary btn-sm" style="flex-shrink:0;">Post</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Member Directory -->
+    <div id="directory">
+      <div class="flex justify-between items-center flex-wrap gap-2" style="margin-bottom:1.5rem;">
+        <div>
+          <h2 style="margin-bottom:.25rem;">Member Directory</h2>
+          <p style="margin:0;font-size:.9rem;" id="dirCount"></p>
+        </div>
+        <div class="filter-bar" style="margin-bottom:0;">
+          <div class="search-input">
+            <input type="text" id="dirSearch" class="form-control" placeholder="Search name or county…" />
+          </div>
+          <select id="dirRoleFilter" class="form-control" style="max-width:180px;">
+            <option value="">All Roles</option>
+            <option>Admin</option>
+            <option>Member</option>
+            <option>Court Observer</option>
+            <option>Case Researcher</option>
+            <option>Family Support</option>
+          </select>
+          <select id="dirCountyFilter" class="form-control" style="max-width:180px;">
+            <option value="">All Counties</option>
+            <option>Chatham</option><option>Cherokee</option><option>Clayton</option><option>Cobb</option><option>Columbia</option><option>Coweta</option><option>DeKalb</option><option>Forsyth</option><option>Fulton</option><option>Gwinnett</option><option>Hall</option><option>Haralson</option><option>Henry</option><option>Macon-Bibb</option><option>Muscogee</option><option>Newton</option><option>Paulding</option><option>Richmond</option><option>Rockdale</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="member-grid" id="memberGrid">
+        <p style="color:var(--gray);text-align:center;padding:2rem;">Loading directory…</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2024 Watch Takes Courage, Inc. · 501(c)(3) Nonprofit · <a href="mailto:info@watchtakescourage.org" style="color:var(--yellow);">info@watchtakescourage.org</a></span>
+      <span><a href="index.html" style="color:var(--yellow);">← Public Site</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  const session = Auth.session();
+
+  // Welcome bar
+  document.getElementById('welcomeName').textContent    = session.name;
+  document.getElementById('welcomeRole').textContent    = session.role;
+  document.getElementById('welcomeCounty').textContent  = session.county ? session.county + ' County' : '';
+
+  // Show admin panel if admin
+  const isAdmin = Auth.isAdmin();
+  if (isAdmin) document.getElementById('adminSection').style.display = '';
+
+  function renderPending() {
+    if (!isAdmin) return;
+    const pending = Auth.getMembers().filter(m => !m.approved);
+    const el = document.getElementById('pendingList');
+    if (!pending.length) {
+      el.innerHTML = '<p style="color:var(--gray);font-size:.9rem;">No pending requests.</p>';
+      return;
+    }
+    el.innerHTML = pending.map(m => `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:.85rem 0;border-bottom:1px solid rgba(255,193,33,.25);">
+        <div>
+          <strong style="color:var(--black);">${m.name}</strong>
+          <span class="badge badge-gray" style="margin-left:.5rem;">${m.role}</span>
+          <div style="font-size:.8rem;color:var(--gray);margin-top:.2rem;">${m.email} · @${m.username}${m.county ? ' · ' + m.county : ''}</div>
+          <div style="font-size:.75rem;color:var(--gray);">Requested ${new Date(m.createdAt).toLocaleDateString()}</div>
+        </div>
+        <div style="display:flex;gap:.5rem;">
+          <button class="btn btn-success btn-sm" onclick="approveUser('${m.id}')">✓ Approve</button>
+          <button class="btn btn-danger btn-sm" onclick="rejectUser('${m.id}')">✗ Reject</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function approveUser(id) {
+    Auth.approve(id);
+    renderPending();
+    renderDirectory();
+    showAlert(document.getElementById('adminSection'), 'success', 'Member approved. They can now log in.');
+  }
+  function rejectUser(id) {
+    if (!confirm('Remove this access request?')) return;
+    Auth.remove(id);
+    renderPending();
+    renderDirectory();
+  }
+
+  function initials(name) {
+    return name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+  }
+
+  function renderDirectory() {
+    const search = document.getElementById('dirSearch').value.toLowerCase();
+    const role   = document.getElementById('dirRoleFilter').value;
+    const county = document.getElementById('dirCountyFilter').value;
+
+    let members = Auth.getMembers().filter(m => m.approved);
+    if (search) members = members.filter(m =>
+      m.name.toLowerCase().includes(search) ||
+      (m.county||'').toLowerCase().includes(search) ||
+      m.username.toLowerCase().includes(search)
+    );
+    if (role)   members = members.filter(m => m.role === role);
+    if (county) members = members.filter(m => m.county === county);
+
+    document.getElementById('dirCount').textContent =
+      members.length + ' approved member' + (members.length !== 1 ? 's' : '');
+
+    const grid = document.getElementById('memberGrid');
+    if (!members.length) {
+      grid.innerHTML = '<p style="color:var(--gray);text-align:center;padding:2rem;">No members match your search.</p>';
+      return;
+    }
+
+    const roleColors = {
+      'Admin':           'badge-gold',
+      'Court Observer':  'badge-green',
+      'Case Researcher': 'badge-blue',
+      'Family Support':  'badge-blue',
+      'Member':          'badge-gray'
+    };
+
+    grid.innerHTML = members.map(m => `
+      <div class="member-card${m.approved ? '' : ' pending'}">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="member-avatar">${initials(m.name)}</div>
+          <div>
+            <div class="member-name">${m.name}
+              ${m.username === session.username ? '<span style="font-size:.72rem;color:var(--yellow-dark);margin-left:.4rem;">(you)</span>' : ''}
+            </div>
+            <div class="member-meta">@${m.username}${m.county ? ' · ' + m.county + ' County' : ''}</div>
+            <div style="margin-top:.4rem;">
+              <span class="badge ${roleColors[m.role] || 'badge-gray'}">${m.role}</span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right;font-size:.78rem;color:var(--gray);">
+          Joined ${new Date(m.createdAt).toLocaleDateString()}
+          ${isAdmin && m.username !== 'admin' ? `<br><button class="btn btn-danger btn-sm" style="margin-top:.4rem;" onclick="rejectUser('${m.id}')">Remove</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  ['dirSearch','dirRoleFilter','dirCountyFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderDirectory);
+    document.getElementById(id).addEventListener('change', renderDirectory);
+  });
+
+  renderPending();
+  renderDirectory();
+
+  // ── The Hive ──────────────────────────────────────────────
+  function updateHiveStats() {
+    document.getElementById('hiveCasesCount').textContent   = DB.get('cases').length;
+    document.getElementById('hiveMembersCount').textContent = Auth.getMembers().filter(m => m.approved).length;
+    document.getElementById('hiveJudgesCount').textContent  = DB.get('judges').length;
+    document.getElementById('hiveAttysCount').textContent   = DB.get('lawyers').length;
+  }
+
+  function renderHiveMessages() {
+    const msgs = DB.get('hive_posts');
+    const el   = document.getElementById('hiveMessages');
+    if (!msgs.length) {
+      el.innerHTML = '<p style="color:var(--gray);font-size:.85rem;">No announcements yet. Be the first to post!</p>';
+      return;
+    }
+    el.innerHTML = [...msgs].reverse().map(m => `
+      <div style="background:rgba(255,193,33,.07);border-radius:8px;padding:.65rem .85rem;border-left:3px solid var(--yellow);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
+          <strong style="font-size:.85rem;color:var(--black);">${m.author}</strong>
+          <span style="font-size:.72rem;color:var(--gray);">${new Date(m.ts).toLocaleString()}</span>
+        </div>
+        <div style="font-size:.9rem;color:var(--black);">${m.text}</div>
+      </div>
+    `).join('');
+    el.scrollTop = el.scrollHeight;
+  }
+
+  document.getElementById('hivePostForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const input = document.getElementById('hivePostText');
+    const text  = input.value.trim();
+    if (!text) return;
+    DB.add('hive_posts', {
+      id:     Date.now(),
+      author: session.name,
+      text:   text,
+      ts:     Date.now()
+    });
+    input.value = '';
+    renderHiveMessages();
+  });
+
+  updateHiveStats();
+  renderHiveMessages();
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer — Watch Takes Courage</title>
+  <meta name="description" content="Join the Watch Takes Courage observer network. Sign up to become a courtroom observer and help protect vulnerable people in Georgia's judicial system." />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .vol-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--green);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .vol-name { font-weight: 700; color: var(--navy); }
+    .vol-meta { font-size: .82rem; color: var(--gray); margin-top: .2rem; }
+    .role-chip { background: rgba(39,174,96,.12); color: var(--green); border-radius: 20px; padding: .2rem .7rem; font-size: .75rem; font-weight: 600; }
+    .step-list { counter-reset: steps; display: flex; flex-direction: column; gap: 1.5rem; }
+    .step-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .step-num { counter-increment: steps; width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-item h4 { color: var(--navy); margin-bottom: .3rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo.png" alt="Watch Takes Courage" class="navbar-logo-img" />
+    <div class="navbar-title">Watch Takes Courage<span>Court Watch &amp; Advocacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="volunteers.html" class="active">Volunteer</a></li>
+    <li><a href="vlog.html">Vlog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li id="navAuthItem"><a href="login.html" class="nav-cta">Enter The Hive</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-header">
+  <h1>🙋 Volunteer With Us</h1>
+  <p>Join the Watch Takes Courage observer network. No legal background required — just the courage to show up, pay attention, and take notes.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="tab-group">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="signup">Volunteer Sign-Up</button>
+        <button class="tab-btn" data-tab="roster">Volunteer Roster</button>
+        <button class="tab-btn" data-tab="hive" id="hiveTab">The Hive</button>
+      </div>
+
+      <!-- ── TAB: Sign Up ── -->
+      <div class="tab-panel active" data-panel="signup">
+        <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;align-items:start;">
+
+          <!-- Left: info -->
+          <div>
+            <h3 style="color:var(--navy);margin-bottom:1.25rem;">How It Works</h3>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                  <h4>Sign Up</h4>
+                  <p style="font-size:.9rem;">Complete the form with your availability, location, and skills. All experience levels welcome.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                  <h4>Orientation</h4>
+                  <p style="font-size:.9rem;">Attend a virtual or in-person orientation covering courtroom protocol, observation techniques, and documentation standards.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                  <h4>Get Assigned</h4>
+                  <p style="font-size:.9rem;">We match you with hearings in your county based on your availability and the needs of families seeking support.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div>
+                  <h4>Observe &amp; Report</h4>
+                  <p style="font-size:.9rem;">Attend hearings, take detailed notes, and submit your observations through our case log. Your presence makes a difference.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--cream);border-radius:10px;padding:1.5rem;margin-top:2rem;border:1px solid var(--cream-dark);">
+              <h4 style="color:var(--navy);margin-bottom:.75rem;">Volunteer Roles</h4>
+              <div style="display:flex;flex-direction:column;gap:.6rem;">
+                <div><span class="role-chip">Court Observer</span> <span style="font-size:.88rem;margin-left:.5rem;">Attend and document hearings</span></div>
+                <div><span class="role-chip">Case Researcher</span> <span style="font-size:.88rem;margin-left:.5rem;">Gather background and public records</span></div>
+                <div><span class="role-chip">Family Support</span> <span style="font-size:.88rem;margin-left:.5rem;">Help families navigate the system</span></div>
+                <div><span class="role-chip">Community Outreach</span> <span style="font-size:.88rem;margin-left:.5rem;">Spread awareness and recruit</span></div>
+                <div><span class="role-chip">Admin / Data Entry</span> <span style="font-size:.88rem;margin-left:.5rem;">Log cases and maintain records</span></div>
+                <div><span class="role-chip">Social Media</span> <span style="font-size:.88rem;margin-left:.5rem;">Share stories and grow the network</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: form -->
+          <div class="form-section" style="max-width:100%;margin:0;">
+            <h3 style="color:var(--navy);margin-bottom:1.5rem;">Volunteer Application</h3>
+            <div id="volFormAlert"></div>
+            <form id="volForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="vFirst" required />
+                </div>
+                <div class="form-group">
+                  <label>Last Name <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="vLast" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email Address <span class="required">*</span></label>
+                  <input type="email" class="form-control" id="vEmail" required />
+                </div>
+                <div class="form-group">
+                  <label>Phone Number <span class="required">*</span></label>
+                  <input type="tel" class="form-control" id="vPhone" placeholder="(404) 555-0123" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>City <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="vCity" required />
+                </div>
+                <div class="form-group">
+                  <label>County <span class="required">*</span></label>
+                  <select class="form-control" id="vCounty" required>
+                    <option value="">Select…</option>
+                    <option>Chatham</option><option>Cherokee</option><option>Clayton</option><option>Cobb</option><option>Columbia</option><option>Coweta</option><option>DeKalb</option><option>Forsyth</option><option>Fulton</option><option>Gwinnett</option><option>Hall</option><option>Haralson</option><option>Henry</option><option>Macon-Bibb</option><option>Muscogee</option><option>Newton</option><option>Paulding</option><option>Richmond</option><option>Rockdale</option><option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Volunteer Role(s) <span class="required">*</span></label>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-top:.3rem;">
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vRole" value="Court Observer" /> Court Observer</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vRole" value="Case Researcher" /> Case Researcher</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vRole" value="Family Support" /> Family Support</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vRole" value="Community Outreach" /> Community Outreach</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vRole" value="Admin / Data Entry" /> Admin / Data Entry</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vRole" value="Social Media" /> Social Media</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Availability <span class="required">*</span></label>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-top:.3rem;">
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vAvail" value="Weekday mornings" /> Weekday mornings</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vAvail" value="Weekday afternoons" /> Weekday afternoons</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vAvail" value="Weekday evenings" /> Weekday evenings</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vAvail" value="Weekends" /> Weekends</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vAvail" value="Flexible" /> Flexible</label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Hours Available Per Month</label>
+                  <select class="form-control" id="vHours">
+                    <option value="">Select…</option>
+                    <option>1–5 hours</option><option>6–10 hours</option>
+                    <option>11–20 hours</option><option>20+ hours</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Transportation</label>
+                  <select class="form-control" id="vTransport">
+                    <option value="">Select…</option>
+                    <option>I have a car</option>
+                    <option>Public transit only</option>
+                    <option>Rides needed occasionally</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Relevant Skills or Background</label>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-top:.3rem;">
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vSkill" value="Legal / Paralegal" /> Legal / Paralegal</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vSkill" value="Social Work" /> Social Work</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vSkill" value="Journalism / Writing" /> Journalism / Writing</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vSkill" value="Research / Data" /> Research / Data</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vSkill" value="Advocacy / Nonprofit" /> Advocacy / Nonprofit</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vSkill" value="Personal Experience" /> Personal Experience in Courts</label>
+                  <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.88rem;"><input type="checkbox" class="vSkill" value="Other" /> Other</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Why do you want to volunteer with WTC?</label>
+                <textarea class="form-control" id="vWhy" rows="3" placeholder="Tell us what motivates you to get involved…"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>How did you hear about us?</label>
+                <select class="form-control" id="vSource">
+                  <option value="">Select…</option>
+                  <option>Social media</option><option>Friend / family referral</option>
+                  <option>Court hearing</option><option>News article</option>
+                  <option>Search engine</option><option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label style="display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;font-weight:400;">
+                  <input type="checkbox" id="vBgCheck" style="margin-top:.2rem;" />
+                  <span>I understand that certain roles may require a background check and I am willing to complete one if needed.</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label style="display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;font-weight:400;">
+                  <input type="checkbox" id="vConsent" required style="margin-top:.2rem;" />
+                  <span>I agree to be contacted by Watch Takes Courage regarding volunteer opportunities. <span class="required">*</span></span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Submit Volunteer Application</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: Roster ── -->
+      <div class="tab-panel" data-panel="roster">
+        <div class="flex justify-between items-center flex-wrap gap-2" style="margin-bottom:1.5rem;">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <div class="search-input">
+              <input type="text" id="volSearch" class="form-control" placeholder="Search by name or county…" />
+            </div>
+            <select id="volCountyFilter" class="form-control" style="max-width:180px;">
+              <option value="">All Counties</option>
+              <option>Chatham</option><option>Cherokee</option><option>Clayton</option><option>Cobb</option><option>Columbia</option><option>Coweta</option><option>DeKalb</option><option>Forsyth</option><option>Fulton</option><option>Gwinnett</option><option>Hall</option><option>Haralson</option><option>Henry</option><option>Macon-Bibb</option><option>Muscogee</option><option>Newton</option><option>Paulding</option><option>Richmond</option><option>Rockdale</option><option>Other</option>
+            </select>
+            <select id="volRoleFilter" class="form-control" style="max-width:200px;">
+              <option value="">All Roles</option>
+              <option>Court Observer</option><option>Case Researcher</option>
+              <option>Family Support</option><option>Community Outreach</option>
+              <option>Admin / Data Entry</option><option>Social Media</option>
+            </select>
+          </div>
+          <div id="volCount" style="font-size:.9rem;color:var(--gray);"></div>
+        </div>
+
+        <div id="volRoster" style="display:flex;flex-direction:column;gap:.85rem;"></div>
+        <div id="volEmpty" class="text-center" style="padding:3rem;color:var(--gray);display:none;">
+          <p style="font-size:2rem;">🙋</p>
+          <p style="margin-top:.75rem;">No volunteers registered yet.</p>
+          <button class="btn btn-primary" style="margin-top:1rem;" onclick="document.querySelector('[data-tab=signup]').click()">Be the First to Sign Up</button>
+        </div>
+      </div>
+
+      <!-- ── TAB: The Hive ── -->
+      <div class="tab-panel" data-panel="hive" id="hive">
+        <div style="max-width:600px;margin:2rem auto;text-align:center;">
+          <img src="assets/bee.png" alt="Bee" style="width:4rem;height:4rem;object-fit:contain;margin-bottom:1.25rem;">
+          <h3 style="color:var(--navy);margin-bottom:.75rem;">The Hive Has Moved</h3>
+          <p style="color:var(--gray);margin-bottom:2rem;">The Hive is the WTC member area — the community hub for approved observers, advocates, and volunteers. Log in to access announcements, resources, and coordination tools.</p>
+          <div id="hiveVolRedirect">
+            <a href="login.html?redirect=members.html" class="btn btn-primary" style="margin-right:.75rem;">Log In to Enter The Hive</a>
+            <button onclick="document.querySelector('[data-tab=signup]').click()" class="btn btn-outline">Apply to Join →</button>
+          </div>
+          <div id="hiveVolMember" style="display:none;">
+            <a href="members.html#hive" class="btn btn-primary">Go to The Hive →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2024 Watch Takes Courage, Inc. · 501(c)(3) Nonprofit</span>
+      <span><a href="index.html" style="color:var(--gold);">← Back to Home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Deep-link
+  const hash = window.location.hash.replace('#','');
+  if (hash === 'hive') {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelector('[data-tab="hive"]').classList.add('active');
+    document.querySelector('[data-panel="hive"]').classList.add('active');
+  }
+
+  document.getElementById('volForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const first  = document.getElementById('vFirst').value.trim();
+    const last   = document.getElementById('vLast').value.trim();
+    const email  = document.getElementById('vEmail').value.trim();
+    const phone  = document.getElementById('vPhone').value.trim();
+    const city   = document.getElementById('vCity').value.trim();
+    const county = document.getElementById('vCounty').value;
+    const consent = document.getElementById('vConsent').checked;
+    const roles  = [...document.querySelectorAll('.vRole:checked')].map(c=>c.value);
+    const avail  = [...document.querySelectorAll('.vAvail:checked')].map(c=>c.value);
+
+    if (!first || !last || !email || !phone || !city || !county || !consent || roles.length === 0) {
+      showAlert(document.getElementById('volFormAlert'), 'warning', 'Please fill in all required fields, select at least one role, and check the consent box.');
+      return;
+    }
+
+    const skills = [...document.querySelectorAll('.vSkill:checked')].map(c=>c.value);
+    DB.add('volunteers', {
+      first, last, email, phone, city, county, roles, avail, skills,
+      hours:    document.getElementById('vHours').value,
+      transport: document.getElementById('vTransport').value,
+      why:      document.getElementById('vWhy').value.trim(),
+      source:   document.getElementById('vSource').value,
+      bgCheck:  document.getElementById('vBgCheck').checked
+    });
+
+    this.reset();
+    showAlert(document.getElementById('volFormAlert'), 'success', `Thank you, ${first}! Your application has been received. We'll be in touch shortly with next steps.`);
+    renderRoster();
+    updateHiveStats();
+  });
+
+  function renderRoster() {
+    const search = document.getElementById('volSearch').value.toLowerCase();
+    const county = document.getElementById('volCountyFilter').value;
+    const role   = document.getElementById('volRoleFilter').value;
+    let vols = DB.get('volunteers');
+
+    if (search) vols = vols.filter(v => `${v.first} ${v.last}`.toLowerCase().includes(search) || v.county.toLowerCase().includes(search));
+    if (county) vols = vols.filter(v => v.county === county);
+    if (role)   vols = vols.filter(v => v.roles && v.roles.includes(role));
+
+    const roster = document.getElementById('volRoster');
+    const empty  = document.getElementById('volEmpty');
+    document.getElementById('volCount').textContent = vols.length ? `${vols.length} volunteer${vols.length !== 1 ? 's' : ''}` : '';
+
+    roster.innerHTML = '';
+    if (vols.length === 0) { empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    vols.forEach(v => {
+      const card = document.createElement('div');
+      card.className = 'vol-card';
+      card.innerHTML = `
+        <div>
+          <div class="vol-name">${v.first} ${v.last}</div>
+          <div class="vol-meta">${v.city}, ${v.county} County · Joined ${new Date(v.createdAt).toLocaleDateString()}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+            ${(v.roles||[]).map(r=>`<span class="role-chip">${r}</span>`).join('')}
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          ${v.avail && v.avail.length ? `<div style="font-size:.78rem;color:var(--gray);">Avail: ${v.avail.slice(0,2).join(', ')}${v.avail.length>2?'…':''}</div>` : ''}
+          ${v.hours ? `<div style="font-size:.78rem;color:var(--gray);">${v.hours}/mo</div>` : ''}
+          ${v.bgCheck ? `<span class="badge badge-green" style="margin-top:.4rem;">BG Check OK</span>` : ''}
+        </div>
+      `;
+      roster.appendChild(card);
+    });
+  }
+
+  // Show correct Hive CTA based on login state
+  if (Auth.isLoggedIn()) {
+    document.getElementById('hiveVolRedirect').style.display = 'none';
+    document.getElementById('hiveVolMember').style.display   = '';
+  }
+
+  ['volSearch','volCountyFilter','volRoleFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderRoster);
+    document.getElementById(id).addEventListener('change', renderRoster);
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.tab === 'hive') updateHiveStats();
+    });
+  });
+
+  renderRoster();
+  updateHiveStats();
+</script>
+</body>
+</html>

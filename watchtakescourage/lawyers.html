@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate Attorneys — Watch Takes Courage</title>
+  <meta name="description" content="Rate and review Georgia attorneys. Submit your experience to help others find trustworthy representation and hold lawyers accountable." />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .lawyer-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-left: 4px solid var(--navy-light);
+    }
+    .lawyer-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .lawyer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .lawyer-name { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .lawyer-meta { font-size: .83rem; color: var(--gray); margin-top: .2rem; }
+    .review-item { border-top: 1px solid var(--cream-dark); padding-top: 1rem; margin-top: 1rem; font-size: .88rem; }
+    .review-author { font-weight: 600; color: var(--navy-light); }
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:2000; align-items:center; justify-content:center; padding:1rem; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:var(--white); border-radius:12px; padding:2.5rem; max-width:620px; width:100%; max-height:90vh; overflow-y:auto; position:relative; box-shadow:var(--shadow-lg); }
+    .modal-close { position:absolute; top:1rem; right:1.25rem; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--gray); }
+    .modal-close:hover { color:var(--navy); }
+    .avg-score { font-size:2.2rem; font-weight:800; color:var(--gold); line-height:1; }
+    .side-type-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+
+<script src="js/auth.js"></script>
+<script>Auth.guard();</script>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <img src="assets/logo.png" alt="Watch Takes Courage" class="navbar-logo-img" />
+    <div class="navbar-title">Watch Takes Courage<span>Court Watch &amp; Advocacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="judges.html">Rate Judges</a></li>
+    <li><a href="lawyers.html" class="active">Rate Attorneys</a></li>
+    <li><a href="mhp.html">Rate MH Professionals</a></li>
+    <li><a href="cases.html">Case Log</a></li>
+    <li><a href="members.html">The Hive</a></li>
+    <li><a href="vlog.html">Vlog</a></li>
+    <li><a href="volunteers.html">Volunteer</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><button onclick="Auth.logout()" class="btn btn-primary btn-sm" style="margin-left:.5rem;">Log Out</button></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-header">
+  <h1>🧑‍⚖️ Rate Attorneys</h1>
+  <p>Hold attorneys accountable by sharing your experience. Help others find trustworthy representation and identify patterns of misconduct.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="alert alert-info">
+      <span>ℹ️</span>
+      <span><strong>Disclaimer:</strong> Reviews reflect personal experiences and opinions. Watch Takes Courage does not verify individual submissions and this is not legal advice. If you believe an attorney engaged in misconduct, you may also file a complaint with the <strong>State Bar of Georgia</strong>.</span>
+    </div>
+
+    <div class="flex flex-wrap gap-2 items-center justify-between" style="margin-bottom:1.5rem;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <div class="search-input">
+          <input type="text" id="lawyerSearch" class="form-control" placeholder="Search by name or firm…" />
+        </div>
+        <select id="lawyerCountyFilter" class="form-control" style="max-width:180px;">
+          <option value="">All Counties</option>
+          <option>Chatham</option><option>Cherokee</option><option>Clayton</option><option>Cobb</option><option>Columbia</option><option>Coweta</option><option>DeKalb</option><option>Forsyth</option><option>Fulton</option><option>Gwinnett</option><option>Hall</option><option>Haralson</option><option>Henry</option><option>Macon-Bibb</option><option>Muscogee</option><option>Newton</option><option>Paulding</option><option>Richmond</option><option>Rockdale</option><option>Other</option>
+        </select>
+        <select id="lawyerTypeFilter" class="form-control" style="max-width:190px;">
+          <option value="">All Practice Areas</option>
+          <option>Family Law</option><option>Criminal Defense</option>
+          <option>Civil Litigation</option><option>Housing / Foreclosure</option>
+          <option>Probate / Guardianship</option><option>Child Advocacy</option>
+          <option>Other</option>
+        </select>
+        <select id="lawyerSideFilter" class="form-control" style="max-width:180px;">
+          <option value="">Plaintiff or Defense</option>
+          <option>Plaintiff / Petitioner</option>
+          <option>Defense / Respondent</option>
+          <option>Guardian ad Litem</option>
+          <option>DCFS / State Attorney</option>
+          <option>Other</option>
+        </select>
+        <select id="lawyerSortFilter" class="form-control" style="max-width:180px;">
+          <option value="newest">Newest First</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+          <option value="most">Most Reviews</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="openLawyerModal()">+ Rate an Attorney</button>
+    </div>
+
+    <div class="lawyer-grid" id="lawyerGrid">
+      <div class="text-center" style="grid-column:1/-1;padding:3rem;color:var(--gray);" id="lawyerEmpty">
+        <p style="font-size:2rem;">🧑‍⚖️</p>
+        <p style="margin-top:.75rem;">No attorney ratings yet. Be the first to submit a review.</p>
+        <button class="btn btn-primary" onclick="openLawyerModal()" style="margin-top:1rem;">Rate an Attorney</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADD LAWYER MODAL -->
+<div class="modal-overlay" id="lawyerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLawyerModal()">✕</button>
+    <h2 style="color:var(--navy);margin-bottom:.5rem;">Rate an Attorney</h2>
+    <p style="font-size:.9rem;margin-bottom:1.75rem;">Your review contributes to legal accountability. All submissions are public.</p>
+
+    <div id="lawyerFormAlert"></div>
+
+    <form id="lawyerForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Attorney's Full Name <span class="required">*</span></label>
+          <input type="text" class="form-control" id="lName" placeholder="Jane Smith, Esq." required />
+        </div>
+        <div class="form-group">
+          <label>Bar Number (optional)</label>
+          <input type="text" class="form-control" id="lBarNum" placeholder="GA Bar #" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Law Firm / Organization</label>
+          <input type="text" class="form-control" id="lFirm" placeholder="Smith &amp; Associates" />
+        </div>
+        <div class="form-group">
+          <label>County <span class="required">*</span></label>
+          <select class="form-control" id="lCounty" required>
+            <option value="">Select…</option>
+            <option>Chatham</option><option>Cherokee</option><option>Clayton</option><option>Cobb</option><option>Columbia</option><option>Coweta</option><option>DeKalb</option><option>Forsyth</option><option>Fulton</option><option>Gwinnett</option><option>Hall</option><option>Haralson</option><option>Henry</option><option>Macon-Bibb</option><option>Muscogee</option><option>Newton</option><option>Paulding</option><option>Richmond</option><option>Rockdale</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Practice Area <span class="required">*</span></label>
+          <select class="form-control" id="lPractice" required>
+            <option value="">Select…</option>
+            <option>Family Law</option><option>Criminal Defense</option>
+            <option>Civil Litigation</option><option>Housing / Foreclosure</option>
+            <option>Probate / Guardianship</option><option>Child Advocacy</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Attorney Represented</label>
+          <select class="form-control" id="lSide">
+            <option value="">Select…</option>
+            <option>Plaintiff / Petitioner</option>
+            <option>Defense / Respondent</option>
+            <option>Guardian ad Litem</option>
+            <option>DCFS / State Attorney</option>
+            <option>Other / Unknown</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Overall Rating <span class="required">*</span></label>
+        <div class="star-rating">
+          <input type="radio" name="lRating" id="lStar5" value="5" /><label for="lStar5">★</label>
+          <input type="radio" name="lRating" id="lStar4" value="4" /><label for="lStar4">★</label>
+          <input type="radio" name="lRating" id="lStar3" value="3" /><label for="lStar3">★</label>
+          <input type="radio" name="lRating" id="lStar2" value="2" /><label for="lStar2">★</label>
+          <input type="radio" name="lRating" id="lStar1" value="1" /><label for="lStar1">★</label>
+        </div>
+      </div>
+
+      <div class="form-row" style="grid-template-columns:1fr 1fr 1fr;">
+        <div class="form-group">
+          <label>Competence (1-5)</label>
+          <select class="form-control" id="lCompetence">
+            <option value="">—</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Communication (1-5)</label>
+          <select class="form-control" id="lCommunication">
+            <option value="">—</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ethics (1-5)</label>
+          <select class="form-control" id="lEthics">
+            <option value="">—</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Would you recommend this attorney?</label>
+        <div style="display:flex;gap:1.5rem;margin-top:.3rem;">
+          <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;">
+            <input type="radio" name="lRecommend" value="yes" /> Yes
+          </label>
+          <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;">
+            <input type="radio" name="lRecommend" value="no" /> No
+          </label>
+          <label style="font-weight:400;display:flex;align-items:center;gap:.4rem;cursor:pointer;">
+            <input type="radio" name="lRecommend" value="neutral" /> Neutral
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Your Review <span class="required">*</span></label>
+        <textarea class="form-control" id="lReview" rows="4" placeholder="Describe your experience. Include specifics about conduct, communication, outcomes, and any concerns about ethical behavior…" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Case Number (optional)</label>
+          <input type="text" class="form-control" id="lCaseNum" placeholder="e.g. 2024-CV-001234" />
+        </div>
+        <div class="form-group">
+          <label>Year of Representation</label>
+          <select class="form-control" id="lYear">
+            <option value="">Select…</option>
+            <option>2024</option><option>2023</option><option>2022</option>
+            <option>2021</option><option>2020</option><option>Earlier</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Name / Handle</label>
+        <input type="text" class="form-control" id="lAuthor" placeholder="Anonymous" />
+      </div>
+
+      <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:.5rem;">
+        <button type="button" class="btn btn-outline" style="color:var(--gray);border-color:var(--gray-light);" onclick="closeLawyerModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2024 Watch Takes Courage, Inc. · 501(c)(3) Nonprofit</span>
+      <span><a href="index.html" style="color:var(--gold);">← Back to Home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  function openLawyerModal()  { document.getElementById('lawyerModal').classList.add('open'); }
+  function closeLawyerModal() { document.getElementById('lawyerModal').classList.remove('open'); }
+  document.getElementById('lawyerModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeLawyerModal();
+  });
+
+  document.getElementById('lawyerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name    = document.getElementById('lName').value.trim();
+    const county  = document.getElementById('lCounty').value;
+    const practice = document.getElementById('lPractice').value;
+    const review  = document.getElementById('lReview').value.trim();
+    const ratingEl = document.querySelector('input[name="lRating"]:checked');
+    const rating  = ratingEl ? parseInt(ratingEl.value) : null;
+
+    if (!name || !county || !practice || !review || !rating) {
+      showAlert(document.getElementById('lawyerFormAlert'), 'warning', 'Please fill in all required fields and select a star rating.');
+      return;
+    }
+
+    const recommendEl = document.querySelector('input[name="lRecommend"]:checked');
+    DB.add('lawyers', {
+      name, county, practice, review, rating,
+      barNum:        document.getElementById('lBarNum').value.trim(),
+      firm:          document.getElementById('lFirm').value.trim(),
+      side:          document.getElementById('lSide').value,
+      competence:    document.getElementById('lCompetence').value,
+      communication: document.getElementById('lCommunication').value,
+      ethics:        document.getElementById('lEthics').value,
+      recommend:     recommendEl ? recommendEl.value : '',
+      caseNum:       document.getElementById('lCaseNum').value.trim(),
+      year:          document.getElementById('lYear').value,
+      author:        document.getElementById('lAuthor').value.trim() || 'Anonymous'
+    });
+
+    closeLawyerModal();
+    this.reset();
+    renderLawyers();
+  });
+
+  function renderLawyers() {
+    const search  = document.getElementById('lawyerSearch').value.toLowerCase();
+    const county  = document.getElementById('lawyerCountyFilter').value;
+    const type    = document.getElementById('lawyerTypeFilter').value;
+    const side    = document.getElementById('lawyerSideFilter').value;
+    const sort    = document.getElementById('lawyerSortFilter').value;
+    let lawyers   = DB.get('lawyers');
+
+    if (search)  lawyers = lawyers.filter(l => l.name.toLowerCase().includes(search) || (l.firm||'').toLowerCase().includes(search));
+    if (county)  lawyers = lawyers.filter(l => l.county === county);
+    if (type)    lawyers = lawyers.filter(l => l.practice === type);
+    if (side)    lawyers = lawyers.filter(l => l.side === side);
+    if (sort === 'highest') lawyers.sort((a,b) => b.rating - a.rating);
+    else if (sort === 'lowest') lawyers.sort((a,b) => a.rating - b.rating);
+
+    const grouped = {};
+    lawyers.forEach(l => {
+      const key = l.name.toLowerCase() + '|' + l.county;
+      if (!grouped[key]) grouped[key] = { ...l, reviews: [] };
+      grouped[key].reviews.push(l);
+    });
+
+    const grid  = document.getElementById('lawyerGrid');
+    const empty = document.getElementById('lawyerEmpty');
+    const cards = Object.values(grouped);
+    if (sort === 'most') cards.sort((a,b) => b.reviews.length - a.reviews.length);
+
+    grid.innerHTML = '';
+    if (cards.length === 0) {
+      grid.appendChild(empty);
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+
+    const recIcon = { yes: '👍', no: '👎', neutral: '🤷' };
+
+    cards.forEach(lawyer => {
+      const avg  = (lawyer.reviews.reduce((s,r) => s + r.rating, 0) / lawyer.reviews.length).toFixed(1);
+      const yesCount = lawyer.reviews.filter(r => r.recommend === 'yes').length;
+      const recPct = lawyer.reviews.length ? Math.round((yesCount / lawyer.reviews.length) * 100) : null;
+
+      const card = document.createElement('div');
+      card.className = 'lawyer-card';
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem;">
+          <div>
+            <div class="lawyer-name">${lawyer.name}</div>
+            <div class="lawyer-meta">${lawyer.practice}${lawyer.firm ? ' · ' + lawyer.firm : ''} · ${lawyer.county} County</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="avg-score">${avg}</div>
+            <div class="stars-display" style="font-size:.9rem;">${starDisplay(Math.round(avg))}</div>
+            <div style="font-size:.78rem;color:var(--gray);margin-top:.15rem;">${lawyer.reviews.length} review${lawyer.reviews.length !== 1 ? 's' : ''}</div>
+          </div>
+        </div>
+        <div class="side-type-bar">
+          ${lawyer.side ? `<span class="badge badge-blue">${lawyer.side}</span>` : ''}
+          ${recPct !== null ? `<span class="badge ${recPct >= 50 ? 'badge-green' : 'badge-red'}">${recPct}% recommend</span>` : ''}
+        </div>
+        ${lawyer.reviews.slice(0,2).map(r => `
+          <div class="review-item">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+              <div>
+                <span class="stars-display" style="font-size:.85rem;">${starDisplay(r.rating)}</span>
+                ${r.recommend ? `<span style="margin-left:.4rem;">${recIcon[r.recommend]||''}</span>` : ''}
+                ${r.year ? `<span style="font-size:.78rem;color:var(--gray);margin-left:.5rem;">${r.year}</span>` : ''}
+              </div>
+              <span class="review-author">${r.author}</span>
+            </div>
+            <p style="margin-top:.4rem;color:var(--gray-dark);font-size:.87rem;">${r.review.length > 180 ? r.review.slice(0,180) + '…' : r.review}</p>
+          </div>
+        `).join('')}
+        ${lawyer.reviews.length > 2 ? `<p style="font-size:.82rem;color:var(--gold);margin-top:.75rem;">+ ${lawyer.reviews.length - 2} more review${lawyer.reviews.length - 2 !== 1 ? 's' : ''}</p>` : ''}
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  ['lawyerSearch','lawyerCountyFilter','lawyerTypeFilter','lawyerSideFilter','lawyerSortFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderLawyers);
+    document.getElementById(id).addEventListener('change', renderLawyers);
+  });
+
+  renderLawyers();
+</script>
+</body>
+</html>
